@@ -1,0 +1,198 @@
+<style>
+  :root{
+    --nav-bg: rgba(255,255,255,.78);
+    --nav-border: rgba(0,0,0,.08);
+    --text: #111827;
+    --muted: #6b7280;
+    --shadow: 0 10px 30px rgba(0,0,0,.08);
+    --radius: 16px;
+  }
+
+  /* Navbar container */
+  .lib-navbar{
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--nav-border);
+  }
+
+  .lib-navbar__inner{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .lib-brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+    color: var(--text);
+    font-weight: 800;
+    letter-spacing: .2px;
+  }
+
+  .lib-brand__logo{
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display:grid;
+    place-items:center;
+    background: linear-gradient(135deg, #e5e7eb, #f9fafb);
+    border: 1px solid var(--nav-border);
+    box-shadow: var(--shadow);
+    font-size: 18px;
+  }
+
+  .lib-brand__text{
+    display:flex;
+    flex-direction:column;
+    line-height: 1.1;
+  }
+  .lib-brand__text small{
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .lib-links{
+    display:flex;
+    align-items:center;
+    gap: 8px;
+    padding: 6px;
+    border-radius: var(--radius);
+    border: 1px solid var(--nav-border);
+    background: rgba(255,255,255,.7);
+    box-shadow: 0 6px 18px rgba(0,0,0,.05);
+  }
+
+  .lib-link{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    text-decoration:none;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 14px;
+    transition: background .15s ease, transform .15s ease;
+  }
+  .lib-link:hover{
+    background: rgba(17,24,39,.06);
+    transform: translateY(-1px);
+  }
+
+  .lib-link__icon{
+    width: 28px;
+    height: 28px;
+    border-radius: 10px;
+    display:grid;
+    place-items:center;
+    border: 1px solid var(--nav-border);
+    background: linear-gradient(135deg, #f3f4f6, #ffffff);
+    color: #111827;
+    font-size: 14px;
+  }
+
+  .lib-link.active{
+    background: rgba(17,24,39,.10);
+  }
+
+  .lib-menu-btn{ display:none; }
+
+  @media (max-width: 700px){
+    .lib-links{ display:none; }
+    .lib-menu-btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--nav-border);
+      background: rgba(255,255,255,.8);
+      box-shadow: 0 6px 18px rgba(0,0,0,.05);
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .lib-menu-btn:active{ transform: scale(.98); }
+
+    .lib-dropdown{
+      max-width: 1100px;
+      margin: 0 auto 10px;
+      padding: 0 14px 10px;
+    }
+    .lib-dropdown__panel{
+      border: 1px solid var(--nav-border);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.9);
+      box-shadow: var(--shadow);
+      padding: 8px;
+      display: grid;
+      gap: 6px;
+    }
+  }
+</style>
+
+<nav class="lib-navbar">
+  <div class="lib-navbar__inner">
+    <a class="lib-brand" href="/">
+      <div class="lib-brand__logo">📚</div>
+      <div class="lib-brand__text">
+        Library
+        <small>Catalog</small>
+      </div>
+    </a>
+
+    <div class="lib-links">
+      <a class="lib-link" href="/book/">
+        <span class="lib-link__icon">📖</span>
+        Library
+      </a>
+      <a class="lib-link" href="/genre/">
+        <span class="lib-link__icon">🗂️</span>
+        Genre
+      </a>
+      <a class="lib-link" href="/age/">
+        <span class="lib-link__icon">🔞</span>
+        Age
+      </a>
+      <a class="lib-link" href="/create_book/">
+        <span class="lib-link__icon">💡</span>
+        Create     </a>
+      {% if not user.is_authenticated %}
+      <a class="lib-link" href="/register/">
+        <span class="lib-link__icon">®</span>
+        Register     </a>
+
+      <a class="lib-link" href="/login/">
+        <span class="lib-link__icon">🇱</span>
+        Log in     </a>
+      {% else %}
+      <a class="lib-link" href="/logout/">
+        <span class="lib-link__icon">🚪</span>
+        Log out     </a>
+
+      <a class="lib-link" href="/profile/">
+        <span class="lib-link__icon">👤</span>
+        Profile     </a>
+      
+      <a class="lib-link" href="/update/">
+        <span class="lib-link__icon">🆕</span>
+        Update profile    </a>
+      {% endif %}
+    </div>
+    <a class="lib-menu-btn" href="/library/">☰ Меню</a>
+  </div>
+
+</nav>
+
+{% block content %}
+{% endblock %}

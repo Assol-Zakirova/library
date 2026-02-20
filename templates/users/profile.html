@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+  .profile-wrap{
+    min-height: calc(100vh - 120px);
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding: 24px 12px;
+  }
+
+  .profile-card{
+    width: 22rem; /* чуть шире, но смысл тот же */
+    border: 1px solid rgba(0,0,0,.08);
+    border-radius: 18px;
+    overflow: hidden;
+    background: rgba(255,255,255,.92);
+    box-shadow: 0 14px 38px rgba(0,0,0,.10);
+  }
+
+  /* Верхняя часть */
+  .profile-hero{
+    position: relative;
+  }
+  .profile-hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: linear-gradient(135deg, rgba(17,24,39,.15), rgba(255,255,255,0));
+    pointer-events:none;
+  }
+  .profile-img{
+    width:100%;
+    height: 220px;
+    object-fit: cover;
+    display:block;
+    background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+  }
+
+  /* Тело */
+  .profile-body{
+    padding: 14px 16px 10px;
+  }
+  .profile-title{
+    margin:0;
+    font-size: 18px;
+    font-weight: 900;
+    color:#111827;
+    line-height: 1.2;
+  }
+  .profile-sub{
+    margin: 6px 0 0;
+    font-size: 13px;
+    color:#6b7280;
+  }
+
+  /* Список */
+  .profile-list{
+    margin: 8px 16px 12px;
+    border-radius: 14px;
+    overflow:hidden;
+    border: 1px solid rgba(0,0,0,.07);
+  }
+  .profile-list .list-group-item{
+    border: none;
+    border-bottom: 1px solid rgba(0,0,0,.06);
+    padding: 12px 14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap: 10px;
+    font-size: 14px;
+    color:#111827;
+    background: rgba(255,255,255,.85);
+  }
+  .profile-list .list-group-item:last-child{
+    border-bottom: none;
+  }
+  .profile-label{
+    font-weight: 800;
+    color:#6b7280;
+    font-size: 12px;
+    letter-spacing: .2px;
+  }
+
+  /* Кнопка-ссылка */
+  .profile-actions{
+    padding: 0 16px 16px;
+  }
+  .profile-link{
+    display:inline-flex;
+    width: 100%;
+    justify-content:center;
+    align-items:center;
+    gap: 10px;
+    text-decoration:none;
+    padding: 11px 12px;
+    border-radius: 14px;
+    font-weight: 900;
+    color:#fff;
+    background: linear-gradient(135deg, #111827, #374151);
+    box-shadow: 0 12px 22px rgba(17,24,39,.18);
+    transition: transform .15s ease, filter .15s ease;
+  }
+  .profile-link:hover{
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+  }
+  .profile-link:active{
+    transform: translateY(0);
+  }
+
+  @media (max-width: 420px){
+    .profile-card{ width: 100%; }
+    .profile-img{ height: 200px; }
+  }
+</style>
+
+<div class="profile-wrap">
+  <div class="card profile-card">
+
+      <div class="profile-hero">
+        {% if profile.image %}
+        <img src="{{request.user.profile.image.url}}" class="card-img-top profile-img" alt="...">
+        {% else %}
+        <img src="/media/empty_image.jpg" class="card-img-top profile-img" alt="...">
+        {% endif %}
+      </div>
+
+      <div class="card-body profile-body">
+          <h5 class="card-title profile-title">{{ profile.user.username}}</h5>
+          <p class="card-text profile-sub">Профиль пользователя</p>
+      </div>
+
+      <ul class="list-group list-group-flush profile-list">
+          <li class="list-group-item">
+            <span class="profile-label">Name</span>
+            <span>{{ profile.user.first_name }}</span>
+          </li>
+          <li class="list-group-item">
+            <span class="profile-label">Last name</span>
+            <span>{{ profile.user.last_name }}</span>
+          </li>
+          <li class="list-group-item">
+            <span class="profile-label">Age</span>
+            <span>{{ profile.user.profile.age }}</span>
+          </li>
+      </ul>
+
+      <div class="card-body profile-actions">
+          <a href="/update_profile/" class="card-link profile-link">✏️ Change profile</a>
+      </div>
+
+  </div>
+</div>
+
+{% endblock %}
